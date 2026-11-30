@@ -9,7 +9,7 @@ class Filme:
             conexao, cursor = Conexao().conectar()
             
             if conexao == None:
-                print("Erro ao tentar conectar na tb_despesas!")
+                print("Erro ao tentar conectar na tb_filmes!")
                 return None
     
             try:
