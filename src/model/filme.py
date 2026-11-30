@@ -14,7 +14,7 @@ class Filme:
     
             try:
                 cursor.execute("""
-                            INSERT INTO tb_filmes(id_filme, id_login, filme, genero, realizador, streaming, data_de_lançamento)
+                            INSERT INTO tb_filmes(id_login, filme, genero, realizador, streaming, data_de_lançamento)
                             VALUES (%s, %s,%s, %s, %s, %s);
                             """,
                             [id_login, filme, genero, realizador, streaming, data_de_lançamento])

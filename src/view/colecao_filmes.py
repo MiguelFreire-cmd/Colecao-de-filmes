@@ -67,7 +67,7 @@ class Colecao(ft.View):
                                     width=200,
                                     height=40,
                                     style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),
-                                    on_click=self.cadastrar_despesas)
+                                    on_click=self.cadastrar_filme)
 
         linha_informações = ft.Row(controls=[self.filme, self.realizador, self.campo_data,self.genero,self.onde],
                                    alignment=ft.MainAxisAlignment.CENTER,)
@@ -93,12 +93,12 @@ class Colecao(ft.View):
 
         self.controls = [title, container_valores, tabela_despesas]
 
-    def cadastrar_despesas(self):
+    def cadastrar_filme(self):
         filme = self.filme.value
         autor = self.realizador.value
         data = self.data.value
-        gênero = self.self.genero.value
+        genero = self.genero.value
         streaming = self.onde.value
 
-        Filme().adicionar(self.dados_usuario, filme, autor, data, gênero, streaming)
+        Filme().adicionar(self.dados_usuario, filme, genero,  autor, streaming, data )
         
