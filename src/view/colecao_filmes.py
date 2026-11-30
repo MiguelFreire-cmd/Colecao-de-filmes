@@ -14,18 +14,19 @@ class Colecao(ft.View):
         self.bgcolor = "#0D0D0F"
         self.horizontal_alignment = "center"
         self.dados_usuario = pg.session.store.get("usuario_logado")
+        self.lista_despesas = []
         title = ft.Text(value="Despesas por categoria",
                         color="#C9184A",
                         size=30,)
         self.route = "/filmes"
 
-        filme = ft.TextField(label="Filme",
+        self.filme = ft.TextField(label="Filme",
                              color= "#F4F4F6",
                              bgcolor="#24242C",
                              border_color="#2E2E38",
                              focused_border_color="#C9184A",
                              )
-        realizador = ft.TextField(label="Diretor",
+        self.realizador = ft.TextField(label="Diretor",
                              color= "#F4F4F6",
                              bgcolor="#24242C",
                              border_color="#2E2E38",
@@ -42,13 +43,13 @@ class Colecao(ft.View):
                                  bgcolor="#ffffff",
                                  
                                  )
-        genero = ft.TextField(label="gênero",
+        self.genero = ft.TextField(label="gênero",
                              color= "#F4F4F6",
                              bgcolor="#24242C",
                              border_color="#2E2E38",
                              focused_border_color="#C9184A",
                              )
-        onde = ft.Dropdown(
+        self.onde = ft.Dropdown(
             label="Onde Assistir",
             options=[
                 ft.DropdownOption("Netflix"),
@@ -65,9 +66,10 @@ class Colecao(ft.View):
                                     color= "#C9184A",
                                     width=200,
                                     height=40,
-                                    style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)))
+                                    style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),
+                                    on_click=self.cadastrar_despesas)
 
-        linha_informações = ft.Row(controls=[filme, realizador, self.campo_data,genero,onde],
+        linha_informações = ft.Row(controls=[self.filme, self.realizador, self.campo_data,self.genero,self.onde],
                                    alignment=ft.MainAxisAlignment.CENTER,)
 
         coluna_items = ft.Column(controls=[linha_informações,butão_adicionar],
@@ -79,5 +81,24 @@ class Colecao(ft.View):
                                         bgcolor="#18181D",
                                         padding=20,
                                         border_radius=10,)
+        
+        tabela_despesas = ft.DataTable(columns=[ft.DataColumn(label="ID DA DESPESA"),
+                                                ft.DataColumn(label="CATEGORIA"),
+                                                ft.DataColumn(label="DATA"),
+                                                ft.DataColumn(label="HORA"),
+                                                ft.DataColumn(label="DESCRIÇÃO"),
+                                                ft.DataColumn(label="VALOR"),
+                                                ft.DataColumn(label="EXCLUIR DESPESA")],
+                                                rows=self.lista_despesas, heading_row_color="#C9184A",)
 
-        self.controls = [title, container_valores]
+        self.controls = [title, container_valores, tabela_despesas]
+
+    def cadastrar_despesas(self):
+        filme = self.filme.value
+        autor = self.realizador.value
+        data = self.data.value
+        gênero = self.self.genero.value
+        streaming = self.onde.value
+
+        Filme().adicionar(self.dados_usuario, filme, autor, data, gênero, streaming)
+        

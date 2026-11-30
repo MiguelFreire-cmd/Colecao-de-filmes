@@ -17,8 +17,7 @@ class Filme:
                             INSERT INTO tb_filmes(id_filme, id_login, filme, genero, realizador, streaming, data_de_lançamento)
                             VALUES (%s, %s,%s, %s, %s, %s);
                             """,
-                            [id_filme,id_login, filme, genero, realizador, streaming, data_de_lançamento])
-                id_filme=cursor.lastrowid
+                            [id_login, filme, genero, realizador, streaming, data_de_lançamento])
                 conexao.commit()
                 conexao.close()
     
