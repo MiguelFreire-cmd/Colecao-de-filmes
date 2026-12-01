@@ -28,8 +28,9 @@ class Login(ft.View):
                              width=300,
                              color= "#F4F4F6",
                              bgcolor="#24242C",
-                             border_color="#2E2E38",
+                             border_color="#C9184A",
                              focused_border_color="#C9184A",
+                             label_style=ft.TextStyle(color="#C9184A"),
                              margin=5,
                             )
         
@@ -37,8 +38,9 @@ class Login(ft.View):
                              width=300,
                              color= "#F4F4F6",
                              bgcolor="#24242C",
-                             border_color="#2E2E38",
+                             border_color="#C9184A",
                              focused_border_color="#C9184A",
+                             label_style=ft.TextStyle(color="#C9184A"),
                              margin=5,
                              password= True,
                              can_reveal_password=True
