@@ -60,18 +60,16 @@ class Colecao(ft.View):
                             focused_border_color="#C9184A",
                             label_style=ft.TextStyle(color="#C9184A"),)
         
-        self.seletor = ft.FilePicker(on_result=self.csv)
-        self.page.services.append(self.seletor)
+        self.seletor = ft.FilePicker()
 
         self.botao_csv = ft.Button(
             icon=ft.Icon(ft.Icons.UPLOAD_FILE),
             bgcolor="#C9184A",
             color="#F4F4F6",
+            height=40,
             style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),
-            on_click=lambda _: self.seletor.pick_files(
-                allow_multiple=False,
-                allowed_extensions=["csv"]
-            ),
+            on_click=self.abrir
+            
             
             
         )
@@ -119,6 +117,34 @@ class Colecao(ft.View):
 
 
         self.controls = [title, container_valores, tabela_filmes]
+
+
+    async def abrir(self, e):
+
+
+        arquivos = await self.seletor.pick_files(allow_multiple=False, allowed_extensions=["csv"])
+
+        if arquivos:
+            caminho = arquivos[0].path
+            filmes = pd.read_csv(caminho)
+
+            for csv in filmes.iterrows():
+                filme = csv.get["filme"]
+                genero = csv.get["genero"]
+                diretor = csv.get["realizador"]
+                streaming = csv.get["streaming"]
+                data = csv.get ["data_de_lançamento"]
+                Filme().adicionar(
+                    filme,
+                    genero,
+                    diretor,
+                    streaming,
+                    data,
+                    self.dados_usuario
+                )
+
+            self.recuperar_despesas()
+            self.page.update()
 
     def cadastrar_filme(self):
         filme = self.filme.value
