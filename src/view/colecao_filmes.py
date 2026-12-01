@@ -1,6 +1,5 @@
 import flet as ft
 import pandas as pd
-musicas = pd.read_csv('./bandas.csv')
 
 
 from src.model.usuario import Usuario
@@ -60,6 +59,22 @@ class Colecao(ft.View):
                             border_color="#C9184A",
                             focused_border_color="#C9184A",
                             label_style=ft.TextStyle(color="#C9184A"),)
+        
+        self.seletor = ft.FilePicker(on_result=self.csv)
+        self.page.services.append(self.seletor)
+
+        self.botao_csv = ft.Button(
+            icon=ft.Icon(ft.Icons.UPLOAD_FILE),
+            bgcolor="#C9184A",
+            color="#F4F4F6",
+            style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),
+            on_click=lambda _: self.seletor.pick_files(
+                allow_multiple=False,
+                allowed_extensions=["csv"]
+            ),
+            
+            
+        )
 
         self.butão_adicionar = ft.Button(content="Salvar Filme",
                                     bgcolor="#F4F4F6",
@@ -79,7 +94,7 @@ class Colecao(ft.View):
 
         linha_informações = ft.Row(controls=[self.filme, self.genero, self.realizador,self.onde,self.campo_data,],
                                    alignment=ft.MainAxisAlignment.CENTER,)
-        linha_botões = ft.Row(controls=[self.butão_adicionar,self.butão_lista],
+        linha_botões = ft.Row(controls=[self.butão_adicionar,self.butão_lista,self.botao_csv],
                                    alignment=ft.MainAxisAlignment.CENTER,)
 
         coluna_items = ft.Column(controls=[linha_informações,linha_botões],
@@ -153,3 +168,28 @@ class Colecao(ft.View):
         Filme().excluir(id_filme)
 
         self.recuperar_despesas()
+
+
+
+    def csv(self, e: ft.FilePickerResultEvent):
+        if e.files:
+            caminho_csv = e.files[0].path
+            filmes = pd.read_csv(caminho_csv)
+
+            for csv in filmes.iterrows():
+                filme = csv.get["filme"]
+                genero = csv.get["genero"]
+                diretor = csv.get["realizador"]
+                streaming = csv.get["streaming"]
+                data = csv.get ["data_de_lançamento"]
+                Filme().adicionar(
+                    filme,
+                    genero,
+                    diretor,
+                    streaming,
+                    data,
+                    self.dados_usuario
+                )
+
+            self.recuperar_despesas()
+            self.page.update()
