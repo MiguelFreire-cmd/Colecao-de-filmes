@@ -131,19 +131,19 @@ class Colecao(ft.View):
             filmes = pd.read_csv(caminho)
 
 
-            for csv in filmes.iterrows():
-                        filme = csv.get("filme")
-                        genero = csv.get("genero")
-                        diretor = csv.get("realizador")
-                        streaming = csv.get("streaming")
-                        data = csv.get ("data_de_lançamento")
+            for _,csv in filmes.iterrows():
+                        filme = csv["filme"]
+                        genero = csv["genero"]
+                        diretor = csv["realizador"]
+                        streaming = csv["streaming"]
+                        data = csv.get ["data_de_lançamento"]
                         Filme().adicionar(
                             filme,
                             genero,
                             diretor,
                             streaming,
                             data,
-                            self.dados_usuario
+                            self.dados_usuario,
                         )
 
             self.recuperar_despesas()
