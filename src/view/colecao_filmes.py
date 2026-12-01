@@ -1,4 +1,7 @@
 import flet as ft
+import pandas as pd
+musicas = pd.read_csv('./bandas.csv')
+
 
 from src.model.usuario import Usuario
 from src.model.filme import Filme
@@ -53,7 +56,7 @@ class Colecao(ft.View):
                 ft.DropdownOption("Disney"),
                 ft.DropdownOption("HBO MAX"),
             ],              color= "#F4F4F6",
-                            bgcolor="#24242C",
+                            bgcolor="#666669",
                             border_color="#C9184A",
                             focused_border_color="#C9184A",
                             label_style=ft.TextStyle(color="#C9184A"),)
@@ -138,7 +141,8 @@ class Colecao(ft.View):
                                                         color="#F4F4F6",
                                                         key=x.get("id_filme"),
                                                         on_click=self.excluir_lista,
-                                                        width=125))], color="#ffffff",style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),)
+                                                        width=125,
+                                                        style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),))], color="#ffffff")
 
             self.lista_filmes.append(dados_linha)
         self.page.update()   
