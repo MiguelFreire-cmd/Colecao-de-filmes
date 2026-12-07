@@ -9,7 +9,7 @@ class Principal(ft.View):
         self.width = 800
         self.height = 600
         self.title = "Formulário"
-        self.bgcolor = "#000000"
+        self.bgcolor = "#0D0D0F"
         self.vertical_alignment = "center"
         self.horizontal_alignment = "center"
 
@@ -17,11 +17,11 @@ class Principal(ft.View):
 
         logo = ft.Image(src="assets/logo.png",
                         width=700,
-                        height=500)
+                        height=400)
 
         subtitle = ft.Text(value=f"{dados_usuario} Manda tudo para eu roubar suas informações",
                         color="#FF758F",
-                        size=30,)
+                        size=20,)
 
 
         self.route = "/principal"

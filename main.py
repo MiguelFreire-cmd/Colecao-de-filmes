@@ -2,10 +2,13 @@ import flet as ft
 from src.view.login import Login
 from src.view.cadastro import Cadastro
 from src.view.principal import Principal
+from src.view.colecao_filmes import Colecao
 def main(pg:ft.Page):
     def navegacao(e):
         item_clicado = e.control.selected_index
 
+        if item_clicado ==0:
+            pg.navigate("/filmes")
         if item_clicado ==1:
             pg.navigate("/login")
 
@@ -13,7 +16,7 @@ def main(pg:ft.Page):
                                         ft.NavigationBarDestination(icon=ft.Icons.MOVIE, label="Coleção de Filmes"),
                                         ft.NavigationBarDestination(icon=ft.Icons.EXIT_TO_APP, label="Sair"),
                                         ],
-                                        on_change=navegacao, bgcolor= "#C9184A", indicator_color="#ffffff", overlay_color="#C9184A")
+                                        on_change=navegacao, bgcolor= "#18181D", indicator_color="#C9184A", overlay_color="#410718")
 
 
 
@@ -40,6 +43,10 @@ def main(pg:ft.Page):
             tela_principal = Principal(pg)
             tela_principal.navigation_bar = tela_navegacao
             pg.views.append(tela_principal)
+        elif pg.route == "/filmes":
+            tela_filmes = Colecao(pg)
+            tela_filmes.navigation_bar = tela_navegacao
+            pg.views.append(tela_filmes)
 
 
 

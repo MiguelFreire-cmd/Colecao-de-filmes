@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS tb_filmes (
     genero VARCHAR(100) NOT NULL,
     realizador varchar(255) not null,
     streaming varchar(100) not null,
-    data_de_lançamento date not null,
+    data_de_lançamento DATE not null,
     id_login VARCHAR(50) NOT NULL,
     PRIMARY KEY (id_filme),
     FOREIGN KEY (id_login) REFERENCES tb_usuarios(id_login)

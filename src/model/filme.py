@@ -5,7 +5,7 @@ class Filme:
         pass
 
     @staticmethod
-    def adicionar(id_login:str, id_filme:int, filme:str,genero:str, realizador:str, streaming:str, data_de_lançamento:int) -> int:
+    def adicionar(id_login:str, filme:str,genero:str, realizador:str, streaming:str, data_de_lançamento:int) -> int:
             conexao, cursor = Conexao().conectar()
             
             if conexao == None:
@@ -14,11 +14,11 @@ class Filme:
     
             try:
                 cursor.execute("""
-                            INSERT INTO tb_filmes(id_filme, id_login, filme, genero, realizador, streaming, data_de_lançamento)
+                            INSERT INTO tb_filmes(filme, genero, realizador, streaming, data_de_lançamento, id_login )
                             VALUES (%s, %s,%s, %s, %s, %s);
                             """,
-                            [id_filme,id_login, filme, genero, realizador, streaming, data_de_lançamento])
-                id_filme=cursor.lastrowid
+                            [filme, genero, realizador, streaming, data_de_lançamento,id_login])
+                id_filme = cursor.lastrowid
                 conexao.commit()
                 conexao.close()
     
@@ -46,3 +46,31 @@ class Filme:
         except Exception as erro:
             print(f"Erro ao excluir: {erro}")
             return False
+
+    @staticmethod
+    def pegar(id_login: str) -> list:
+        conexao, cursor = Conexao().conectar()
+        if not conexao:
+            print("Erro ao conectar")
+            return []  # Retorna lista vazia em vez de None
+
+        try:
+            cursor.execute("""
+                SELECT
+                    id_filme,
+                    filme,
+                    genero,
+                    realizador,
+                    streaming,
+                    data_de_lançamento,
+                    id_login
+                FROM tb_filmes
+                WHERE id_login = %s;
+            """, [id_login])
+            
+            pegador = cursor.fetchall()
+            conexao.close()
+            return pegador
+        except Exception as erro:
+            print(f"Erro ao recuperar dados: {erro}")
+            return []  # Retorna lista vazia em vez de None
