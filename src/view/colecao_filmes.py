@@ -109,7 +109,7 @@ class Colecao(ft.View):
                                                 ft.DataColumn(label="ID LOGIN"),
                                                 ft.DataColumn(label="FILME"),
                                                 ft.DataColumn(label="GÊNERO"),
-                                                ft.DataColumn(label="AUTOR"),
+                                                ft.DataColumn(label="DIRETOR"),
                                                 ft.DataColumn(label="STREAMING"),
                                                 ft.DataColumn(label="DATA"),
                                                 ft.DataColumn(label="EXCLUIR FILME")],
