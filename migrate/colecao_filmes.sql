@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS tb_filmes (
     id_filme INT AUTO_INCREMENT NOT NULL,
     filme varchar(100) not null,
     genero VARCHAR(100) NOT NULL,
-    sinopse varchar(255) not null,
+    realizador varchar(255) not null,
     streaming varchar(100) not null,
     data_de_lançamento date not null,
     id_login VARCHAR(50) NOT NULL,
