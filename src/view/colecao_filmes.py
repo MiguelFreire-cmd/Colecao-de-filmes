@@ -128,7 +128,7 @@ class Colecao(ft.View):
 
         if arquivos:
             caminho = arquivos[0].path
-            filmes = pd.read_csv(caminho)
+            filmes = pd.read_csv(caminho, sep=";")
 
 
             for _,csv in filmes.iterrows():
@@ -136,14 +136,18 @@ class Colecao(ft.View):
                         genero = csv["genero"]
                         diretor = csv["realizador"]
                         streaming = csv["streaming"]
-                        data = csv.get ["data_de_lançamento"]
+                        data = datetime.strptime(
+                                csv["data_de_lançamento"],
+                                "%d/%m/%Y"
+                            ).strftime("%Y-%m-%d")
+
                         Filme().adicionar(
+                            self.dados_usuario,
                             filme,
                             genero,
                             diretor,
                             streaming,
                             data,
-                            self.dados_usuario,
                         )
 
             self.recuperar_despesas()
