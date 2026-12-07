@@ -1,4 +1,6 @@
 import flet as ft
+import pandas as pd
+
 
 from src.model.usuario import Usuario
 from src.model.filme import Filme
@@ -53,10 +55,24 @@ class Colecao(ft.View):
                 ft.DropdownOption("Disney"),
                 ft.DropdownOption("HBO MAX"),
             ],              color= "#F4F4F6",
-                            bgcolor="#24242C",
+                            bgcolor="#666669",
                             border_color="#C9184A",
                             focused_border_color="#C9184A",
                             label_style=ft.TextStyle(color="#C9184A"),)
+        
+        self.seletor = ft.FilePicker()
+
+        self.botao_csv = ft.Button(
+            icon=ft.Icon(ft.Icons.UPLOAD_FILE),
+            bgcolor="#C9184A",
+            color="#F4F4F6",
+            height=40,
+            style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),
+            on_click=self.abrir
+            
+            
+            
+        )
 
         self.butão_adicionar = ft.Button(content="Salvar Filme",
                                     bgcolor="#F4F4F6",
@@ -76,7 +92,7 @@ class Colecao(ft.View):
 
         linha_informações = ft.Row(controls=[self.filme, self.genero, self.realizador,self.onde,self.campo_data,],
                                    alignment=ft.MainAxisAlignment.CENTER,)
-        linha_botões = ft.Row(controls=[self.butão_adicionar,self.butão_lista],
+        linha_botões = ft.Row(controls=[self.butão_adicionar,self.butão_lista,self.botao_csv],
                                    alignment=ft.MainAxisAlignment.CENTER,)
 
         coluna_items = ft.Column(controls=[linha_informações,linha_botões],
@@ -93,7 +109,7 @@ class Colecao(ft.View):
                                                 ft.DataColumn(label="ID LOGIN"),
                                                 ft.DataColumn(label="FILME"),
                                                 ft.DataColumn(label="GÊNERO"),
-                                                ft.DataColumn(label="AUTOR"),
+                                                ft.DataColumn(label="DIRETOR"),
                                                 ft.DataColumn(label="STREAMING"),
                                                 ft.DataColumn(label="DATA"),
                                                 ft.DataColumn(label="EXCLUIR FILME")],
@@ -101,6 +117,41 @@ class Colecao(ft.View):
 
 
         self.controls = [title, container_valores, tabela_filmes]
+
+
+    async def abrir(self, e):
+
+
+        arquivos = await self.seletor.pick_files(
+                                        allow_multiple=False,
+                                        allowed_extensions=["csv"])
+
+        if arquivos:
+            caminho = arquivos[0].path
+            filmes = pd.read_csv(caminho, sep=";")
+
+
+            for _,csv in filmes.iterrows():
+                        filme = csv["filme"]
+                        genero = csv["genero"]
+                        diretor = csv["realizador"]
+                        streaming = csv["streaming"]
+                        data = datetime.strptime(
+                                csv["data_de_lançamento"],
+                                "%d/%m/%Y"
+                            ).strftime("%Y-%m-%d")
+
+                        Filme().adicionar(
+                            self.dados_usuario,
+                            filme,
+                            genero,
+                            diretor,
+                            streaming,
+                            data,
+                        )
+
+            self.recuperar_despesas()
+            self.page.update()
 
     def cadastrar_filme(self):
         filme = self.filme.value
@@ -138,7 +189,8 @@ class Colecao(ft.View):
                                                         color="#F4F4F6",
                                                         key=x.get("id_filme"),
                                                         on_click=self.excluir_lista,
-                                                        width=125))], color="#ffffff",style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),)
+                                                        width=125,
+                                                        style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=5)),))], color="#ffffff")
 
             self.lista_filmes.append(dados_linha)
         self.page.update()   
@@ -149,3 +201,28 @@ class Colecao(ft.View):
         Filme().excluir(id_filme)
 
         self.recuperar_despesas()
+
+
+
+    def csv(self, e: ft.FilePickerResultEvent):
+        if e.files:
+            caminho_csv = e.files[0].path
+            filmes = pd.read_csv(caminho_csv)
+
+            for csv in filmes.iterrows():
+                filme = csv.get["filme"]
+                genero = csv.get["genero"]
+                diretor = csv.get["realizador"]
+                streaming = csv.get["streaming"]
+                data = csv.get ["data_de_lançamento"]
+                Filme().adicionar(
+                    filme,
+                    genero,
+                    diretor,
+                    streaming,
+                    data,
+                    self.dados_usuario
+                )
+
+            self.recuperar_despesas()
+            self.page.update()

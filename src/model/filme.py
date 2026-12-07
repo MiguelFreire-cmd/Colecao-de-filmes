@@ -11,7 +11,7 @@ class Filme:
             if conexao == None:
                 print("Erro ao tentar conectar na tb_filmes!")
                 return None
-    
+            
             try:
                 cursor.execute("""
                             INSERT INTO tb_filmes(filme, genero, realizador, streaming, data_de_lançamento, id_login )
@@ -52,7 +52,7 @@ class Filme:
         conexao, cursor = Conexao().conectar()
         if not conexao:
             print("Erro ao conectar")
-            return []  # Retorna lista vazia em vez de None
+            return []
 
         try:
             cursor.execute("""
@@ -73,4 +73,4 @@ class Filme:
             return pegador
         except Exception as erro:
             print(f"Erro ao recuperar dados: {erro}")
-            return []  # Retorna lista vazia em vez de None
+            return [] 

@@ -16,7 +16,7 @@ class Usuario:
             if conexao == None:
                 print("erro ao tentar conectar!!!")
                 return False
-            
+
             cursor.execute ("""
                             insert into tb_usuarios(id_login, senha)
                             values (%s, %s)
